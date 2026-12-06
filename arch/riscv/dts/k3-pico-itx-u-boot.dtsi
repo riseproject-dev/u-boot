@@ -41,16 +41,6 @@
 
 &usb3_porta {
 	bootph-all;
-	/*
-	 * The K3 reset controller shares the CCU register base (d4050000) and is
-	 * deliberately kept out of the SPL (probing it there disturbs the DDR
-	 * clock), so RESET_USB3_PORTA has no provider in the SPL. The BROM already
-	 * brought this port out of reset to download the FSBL over USB, so drop
-	 * the reset dependency here; otherwise dwc3-generic's reset_get_bulk()
-	 * fails and the fastboot gadget never probes.
-	 */
-	/delete-property/ resets;
-	/delete-property/ reset-names;
 };
 
 &qspi {
