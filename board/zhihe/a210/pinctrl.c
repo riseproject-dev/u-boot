@@ -561,8 +561,8 @@ int uboot_gpio_pin_init(const char *board_name)
 		gpio_pin_output("ao_gpio@0_26", 1);
 		// POWER_5V_EN
 		gpio_pin_output("ao_gpio@0_29", 1);
-		// USBtypeC_PWREN
-		gpio_pin_output("gpio@0_27", 1);
+		// USBtypeC_PWREN: keep VBUS off so USB-C does not back-power hosts
+		gpio_pin_output("gpio@0_27", 0);
 		// SOM2: Fan power SOM1: pci-e device reset
 		gpio_pin_output("gpio@0_30", 1);
 	} else if (strcmp("a210-evb-d2d", board_name) == 0) {
